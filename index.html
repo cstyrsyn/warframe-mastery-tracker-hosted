@@ -918,15 +918,29 @@ body.topbar-mode #tabs .tabtext { padding: 0 14px; border-left: none; border-bot
 #incarnons-view { display: none; padding: 16px; max-width: 1300px; margin: 0 auto; }
 .inc-layout { display: grid; grid-template-columns: 1fr minmax(260px, 320px); gap: 16px; align-items: start; }
 .inc-col-main { min-width: 0; }
-.inc-col-wishlist { min-width: 0; position: sticky; top: 16px; }
-@media (max-width: 720px) { .inc-layout { grid-template-columns: 1fr; } .inc-col-wishlist { position: static; } }
+/* Right column stacks Wishlist + This Week's Circuit. Sticks just below the sticky header
+   (--sticky-offset, set by layout.js) and is capped to the space left in the window, so the
+   (short, fixed-size) Circuit panel always stays visible and the Wishlist list scrolls internally. */
+.inc-col-wishlist {
+  min-width: 0; position: sticky; top: calc(var(--sticky-offset) + 16px);
+  display: flex; flex-direction: column; gap: 12px;
+  max-height: calc(100vh / var(--zoom) - var(--sticky-offset) - 32px);
+}
+@media (max-width: 720px) { .inc-layout { grid-template-columns: 1fr; } .inc-col-wishlist { position: static; max-height: none; } }
 .inc-wish-btn {
   flex-shrink: 0; border: none; background: transparent; color: var(--text-dim);
   font-size: 14px; line-height: 1; cursor: pointer; padding: 0 2px;
 }
 .inc-wish-btn:hover { color: var(--gold-light); }
 .inc-wish-btn.on { color: var(--gold); }
-.inc-wishlist-panel { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 6px; overflow: hidden; }
+.inc-wishlist-panel {
+  background: var(--surface); border: 1px solid var(--border-soft); border-radius: 6px; overflow: hidden;
+  display: flex; flex-direction: column; min-height: 0;
+}
+.inc-circuit-panel { flex-shrink: 0; }
+.inc-circuit-status { font-size: 8px; padding: 2px 5px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--border); color: var(--text-muted); }
+.inc-circuit-status.acq  { color: var(--blue); border-color: rgba(74,128,200,0.70); background: rgba(74,128,200,0.15); }
+.inc-circuit-status.inst { color: #b87ce0;     border-color: rgba(160,100,220,0.75); background: rgba(160,100,220,0.18); }
 .inc-wishlist-hdr {
   display: flex; align-items: center; gap: 6px; padding: 8px 12px;
   background: var(--surface2); border-bottom: 1px solid var(--border-soft);
@@ -934,7 +948,7 @@ body.topbar-mode #tabs .tabtext { padding: 0 14px; border-left: none; border-bot
 }
 .inc-wishlist-count { color: var(--text-muted); font-weight: 400; font-size: 10px; }
 .inc-wishlist-week { margin-left: auto; }
-.inc-wishlist-list { display: flex; flex-direction: column; max-height: calc(100vh / var(--zoom) - 140px); overflow-y: auto; }
+.inc-wishlist-list { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .inc-wishlist-empty { padding: 20px 14px; font-size: 11px; color: var(--text-dim); text-align: center; }
 .inc-wish-item {
   display: flex; align-items: center; gap: 8px; padding: 7px 12px;

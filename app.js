@@ -4899,7 +4899,7 @@ function renderIncarnonsPage() {
 
   el.innerHTML = summary + `<div class="inc-layout">
     <div class="inc-col-main">${mainHtml}</div>
-    <div class="inc-col-wishlist">${buildIncWishlistPanel()}</div>
+    <div class="inc-col-wishlist">${buildIncWishlistPanel()}${buildIncCircuitPanel()}</div>
   </div>`;
 }
 
@@ -4937,6 +4937,39 @@ function buildIncWishlistPanel() {
       <span class="card-circuit circuit-now inc-wishlist-week">Circuit Week ${CIRCUIT_WEEK_NOW}</span>
     </div>
     <div class="inc-wishlist-list">${rows || `<div class="inc-wishlist-empty">Click ☆ on any Incarnon to add it here.</div>`}</div>
+  </div>`;
+}
+
+// Genesis items available in the current Circuit week (CIRCUIT_INCARNON_NOW), shown under the Wishlist.
+// Status rolls up the per-variant flags: Installed = every tracked variant installed, Acquired = at
+// least one variant acquired. Genesis with no tracked weapons (e.g. founders-only) get no status badge.
+function buildIncCircuitPanel() {
+  const variants = new Map(incGroups());
+  const items = [...CIRCUIT_INCARNON_NOW].sort((a, b) => a.localeCompare(b));
+  const rows = items.map(genesisName => {
+    const ws = variants.get(genesisName) || [];
+    let status = '';
+    if (ws.length) {
+      const allInst = ws.every(w => progress[incarnonKey(w.tab, w.name)]);
+      const anyAcq  = ws.some(w => progress[incAcqKey(w.tab, w.name)]);
+      status = allInst ? '<span class="inc-circuit-status inst">Installed</span>'
+             : anyAcq  ? '<span class="inc-circuit-status acq">Acquired</span>'
+             :           '<span class="inc-circuit-status">Not acquired</span>';
+    }
+    const inWishlist = incWishlist.has(genesisName);
+    return `<div class="inc-wish-item">
+      <button class="inc-wish-btn${inWishlist ? ' on' : ''}" onclick="toggleIncWishlist('${jsStr(genesisName)}')" title="${inWishlist ? 'Remove from' : 'Add to'} wishlist">${inWishlist ? '★' : '☆'}</button>
+      <a class="inc-wish-name" href="${esc(wikiUrl(genesisName))}" target="_blank" rel="noopener">${esc(genesisName)}</a>
+      ${status}
+    </div>`;
+  }).join('');
+
+  return `<div class="inc-wishlist-panel inc-circuit-panel">
+    <div class="inc-wishlist-hdr">
+      This Week's Circuit <span class="inc-wishlist-count">${items.length}</span>
+      <span class="card-circuit circuit-now inc-wishlist-week">Week ${CIRCUIT_WEEK_NOW}</span>
+    </div>
+    <div class="inc-wishlist-list">${rows || `<div class="inc-wishlist-empty">No Circuit schedule data for this week.</div>`}</div>
   </div>`;
 }
 

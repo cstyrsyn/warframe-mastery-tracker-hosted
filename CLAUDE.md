@@ -271,6 +271,14 @@ top each week. Reuses `.card-circuit`/`.circuit-now` (the same badge class as gr
 weapon cards elsewhere) for the week indicator, so the "current week" highlight stays visually
 consistent app-wide.
 
+Below the Wishlist, **This Week's Circuit** (`buildIncCircuitPanel()`) lists every Genesis in
+`CIRCUIT_INCARNON_NOW` with a ☆ wishlist toggle and a rolled-up status badge: Installed (every
+tracked variant installed), Acquired (any variant acquired), or Not acquired. Both panels share the
+`.inc-wishlist-panel` styles. The right column (`.inc-col-wishlist`) is a flex column that sticks
+just below the sticky header (`top: calc(var(--sticky-offset) + 16px)`) and is capped to the
+remaining window height, so the fixed-size Circuit panel stays visible and the Wishlist list scrolls
+internally.
+
 ### Helminth
 
 The `helminth` tab (`renderHelminthPage()`) shows every ability in `HELMINTH_OF_IDS`
