@@ -611,6 +611,7 @@ Offline tools for maintaining data.js:
 | `extract-blueprints.js` / `generate-blueprints-map.js` | Blueprint scraping pipeline |
 | `scrape-incarnon-requirements.js` | (archived) Scrapes incarnon genesis resource costs into `INCARNON_REQUIREMENTS` |
 | `update-incarnon-evolutions.js` | Scrapes each Incarnon Genesis wiki page's Evolutions table into `INCARNON_EVOLUTIONS` (per-page fetch — no wiki Lua module exists for this data) |
+| `update-relics.js` + `generate-relics-map.js` | Relic drops: `update-relics.js --apply` writes `dev/relics.json` (gitignored), `generate-relics-map.js` turns it into `data/data-relics.js`. Both run in the Apply Content Updates workflow |
 | `update-ability-images.js` | Downloads Helminth ability icons into `Images/abilities/` using each ability's `Icon` from wiki `Module:Ability/data`; also lists wiki-`Subsumable` abilities missing from `HELMINTH_OF_IDS` |
 | `scrape-weapon-mr.js` | Scrapes weapon MR data |
 | `scrape_overframe_ids.js` | Scrapes Overframe item IDs into `OVERFRAME_MAP` |

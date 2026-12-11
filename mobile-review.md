@@ -1,6 +1,7 @@
 # Mobile Friendliness Review — WF_TRACK_V3
 
-Reviewed 2026-06-05. No changes made yet.
+Reviewed 2026-06-05. **All six fixes applied 2026-12-12** — see the "SMALL SCREENS / TOUCH" block at the
+end of the `<style>` in `index.html`, plus the right-edge flip (`.sdd-right`) in `toggleDd()`.
 
 ---
 

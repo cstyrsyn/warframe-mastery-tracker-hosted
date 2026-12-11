@@ -39,7 +39,9 @@ Scripts in `dev/` scrape the Warframe Wiki and other sources to keep item data c
 | `update-mods.js` | Mod list and descriptions |
 | `update-arcanes.js` | Arcane list and descriptions |
 | `update-blueprints.js` | Crafting blueprint costs |
-| `update-relics.js` | Relic drop tables |
+| `update-relics.js` | Relic drop tables — `--apply` writes `dev/relics.json` (gitignored); then run `generate-relics-map.js` |
+| `generate-relics-map.js` | Turns `dev/relics.json` into `data/data-relics.js` (the file the site loads) |
+| `update-incarnon-evolutions.js` | Incarnon Evolution tiers, scraped per Genesis wiki page |
 
 Run any of these from the repo root:
 

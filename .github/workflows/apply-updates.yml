@@ -16,11 +16,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - name: Install dependencies
+      # Refresh @wfcd/items up front: update-warframes.js runs first and, unlike the
+      # other scripts, doesn't update the package itself.
+      - name: Install and update dependencies
         working-directory: dev
-        run: npm install
+        run: |
+          npm ci
+          npm update @wfcd/items
 
       - name: Run update scripts with --apply
         run: |
@@ -41,7 +45,12 @@ jobs:
             node dev/update-mods.js --apply || true
             echo ""
             echo "=== RELICS ==="
-            node dev/update-relics.js || true
+            # update-relics writes dev/relics.json (gitignored); generate-relics-map turns it
+            # into data/data-relics.js, the file the site loads.
+            (node dev/update-relics.js --apply && node dev/generate-relics-map.js) || true
+            echo ""
+            echo "=== INCARNON EVOLUTIONS ==="
+            node dev/update-incarnon-evolutions.js --apply || true
           } 2>&1 | tee /tmp/apply-output.txt
 
       - name: Check for file changes
@@ -66,19 +75,14 @@ jobs:
           git commit -m "chore: apply content updates $(date -u '+%Y-%m-%d')"
           git push origin "$BRANCH"
 
-          ISSUE_NUM=$(gh issue list \
+          # Close every open content-gap issue, not just the newest one.
+          CLOSES=$(gh issue list \
             --search "in:title Content gaps found" \
             --state open \
+            --limit 100 \
             --json number \
-            --jq '.[0].number // empty' 2>/dev/null || echo "")
-          echo "Linked issue: ${ISSUE_NUM:-none found}"
-
-
-          if [ -n "$ISSUE_NUM" ]; then
-            CLOSES="Closes #${ISSUE_NUM}"
-          else
-            CLOSES=""
-          fi
+            --jq '.[] | "Closes #\(.number)"' 2>/dev/null || echo "")
+          echo "Linked issues: ${CLOSES:-none found}"
 
           BODY=$(printf '%s\n\n```\n%s\n```' "$CLOSES" "$(cat /tmp/apply-output.txt)")
           gh pr create \
