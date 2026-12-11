@@ -119,6 +119,8 @@ const WARFRAMES = [
   ['Excalibur Umbra','Umbra','Quest: The Sacrifice',30],
   ['Citrine Prime','Prime','Relics',30,1],
   ['Narin','Base','Zariman Missions',30],
+  ['Brysko','Base','TODO: obtain method',30], // wiki-only: awaiting WFCD
+  ['Kullervo Prime','Prime','TODO: obtain method',30,1], // wiki-only: awaiting WFCD
 ];
 
 // Warframes available in The Circuit (Duviri), base variants only

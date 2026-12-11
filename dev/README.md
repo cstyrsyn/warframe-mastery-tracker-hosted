@@ -35,7 +35,7 @@ Scripts in `dev/` scrape the Warframe Wiki and other sources to keep item data c
 | Script | Updates |
 |--------|---------|
 | `update-weapons.js` | Primary, secondary, melee, arch-weapon data |
-| `update-warframes.js` | Warframe data |
+| `update-warframes.js` | Warframe data. Frames only on the wiki are reported but not inserted; if they're out in game, add `--accept-wiki "A,B"` (or fill the Apply workflow's *accept_wiki* box). Those lines get a `// wiki-only: awaiting WFCD` marker that `--apply` removes once WFCD lists them |
 | `update-mods.js` | Mod list and descriptions |
 | `update-arcanes.js` | Arcane list and descriptions |
 | `update-blueprints.js` | Crafting blueprint costs |

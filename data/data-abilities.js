@@ -1,5 +1,6 @@
 ﻿const WARFRAME_ABILITIES = {
   "Amesha": ["Watchful Swarm", "Benevolent Decoy", "Warding Grace", "Vengeful Rush"],
+  "Brysko": ["Deadman's Hand", "Takedown", "Blood Gambit", "Corecracker"],
   "Elytron": ["Bloomer", "Core Vent", "Thumper", "Warhead"],
   "Itzal": ["Arch Line", "Penumbra", "Cosmic Crush", "Fighter Escort"],
   "Narin": ["Neote", "Naraemagi", "Hakchum", "Nurinarim"],
@@ -59,6 +60,7 @@
   "Khora Prime": ["Whipclaw", "Ensnare", "Venari", "Strangledome"],
   "Koumei": ["Kumihimo", "Omikuji", "Omamori", "Bunraku"],
   "Kullervo": ["Wrathful Advance", "Recompense", "Collective Curse", "Storm Of Ukko"],
+  "Kullervo Prime": ["Wrathful Advance", "Recompense", "Collective Curse", "Storm Of Ukko"],
   "Lavos": ["Ophidian Bite", "Vial Rush", "Transmutation Probe", "Catalyze"],
   "Lavos Prime": ["Ophidian Bite", "Vial Rush", "Transmutation Probe", "Catalyze"],
   "Limbo": ["Banish", "Stasis", "Rift Surge", "Cataclysm"],
@@ -201,6 +203,7 @@ const HELMINTH_OF_IDS = {
   "Jade Stars":           { id: 1023, source: "Sirius & Orion"    },
   "Astral Shell":         { id: 1024, source: "Sirius & Orion"    },
   "Neote":                { id: 1025, source: "Narin"     },
+  "Deadman's Hand":       { id: 1026, source: "Brysko"    },
   // ── Helminth-native abilities (IDs 1010–1022) ───────────────────────────
   // level = Helminth rank (0–15) at which the ability unlocks.
   "Empower":              { id: 1010, source: "Helminth", level: 0  },
