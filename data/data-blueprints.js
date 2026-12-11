@@ -976,6 +976,7 @@ const BLUEPRINTS = new Map([
   ["Quellor",[30000,86400,[["Tellurium",4,"Resource"],["Rubedo",6250,"Resource"],["Circuits",3600,"Resource"],["Alloy Plate",15350,"Resource"]]]],
   ["Rathbone",[25000,43200,[["Head",1,"Item"],["Handle",1,"Item"],["Circuits",300,"Resource"],["Control Module",1,"Resource"]]]],
   ["Rauta",[20000,43200,[["Barrel",1,"Item"],["Receiver",1,"Item"],["Stock",1,"Item"],["Pathos Clamp",10,"Resource"]]]],
+  ["Rauta Prime",[15000,43200,[["Barrel",1,"PrimePart"],["Receiver",1,"PrimePart"],["Stock",1,"PrimePart"],["Orokin Cell",10,"Resource"]]]],
   ["Reaper Prime",[15000,43200,[["Blade",1,"PrimePart"],["Handle",1,"PrimePart"],["Orokin Cell",10,"Resource"]]]],
   ["Reconifex",[300,86400,[["Barrel",1,"Item",[20000,43200,[["Techrot Chitin",40],["Techrot Motherboard",10],["Neural Sensors",2],["Argon Crystal",1]]]],["Receiver",1,"Item",[20000,43200,[["Efervon Sample",60],["Höllvanian Pitchweave Fragment",60],["Experimental Arc-Relay",15],["Ferrite",500]]]],["Stock",1,"Item",[20000,43200,[["Höllvanian Pitchweave Fragment",60],["Techrot Chitin",30],["Techrot Motherboard",8],["Orokin Cell",1]]]]]]],
   ["Redeemer",[20000,43200,[["Vasto",1,"Weapon"],["Dual Skana",1,"Weapon"],["Argon Crystal",2,"Resource"]]]],

@@ -162,12 +162,12 @@ const VAULTED_WF = new Set([
   'Ash Prime','Atlas Prime','Banshee Prime','Baruuk Prime','Chroma Prime',
   'Ember Prime','Equinox Prime','Frost Prime','Gara Prime','Garuda Prime',
   'Gauss Prime','Grendel Prime','Harrow Prime','Hildryn Prime','Hydroid Prime',
-  'Inaros Prime','Ivara Prime','Khora Prime','Limbo Prime','Loki Prime',
-  'Mag Prime','Mesa Prime','Mirage Prime','Nekros Prime','Nezha Prime',
-  'Nidus Prime','Nova Prime','Oberon Prime','Octavia Prime','Protea Prime',
-  'Revenant Prime','Rhino Prime','Saryn Prime','Sevagoth Prime','Titania Prime',
-  'Trinity Prime','Vauban Prime','Volt Prime','Wisp Prime','Wukong Prime',
-  'Xaku Prime','Zephyr Prime',
+  'Inaros Prime','Ivara Prime','Khora Prime','Lavos Prime','Limbo Prime',
+  'Loki Prime','Mag Prime','Mesa Prime','Mirage Prime','Nekros Prime',
+  'Nezha Prime','Nidus Prime','Nova Prime','Oberon Prime','Octavia Prime',
+  'Protea Prime','Revenant Prime','Rhino Prime','Saryn Prime','Sevagoth Prime',
+  'Titania Prime','Trinity Prime','Vauban Prime','Volt Prime','Wisp Prime',
+  'Wukong Prime','Xaku Prime','Zephyr Prime',
 ]);
 
 // ── COMPANIONS ───────────────────────────────────────────────────
@@ -419,6 +419,7 @@ const PRIMARY = [
   ["Haalvu","Rifles","TODO: obtain method",30],
   ["Nunchasa","Bows","Entropic Kuva",30],
   ["Steflos Prime","Shotguns","Relics",30],
+  ["Rauta Prime","Shotgun","TODO: obtain method",30],
 ];
 
 // ── SECONDARY WEAPONS ─────────────────────────────────────────────
