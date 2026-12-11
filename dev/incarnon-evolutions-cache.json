@@ -247,7 +247,7 @@
         ]
       },
       {
-        "challenge": "Activate this weapon's Incarnon form 10 times in a mission",
+        "challenge": "Activate this weapon's Incarnon form 10 times",
         "perks": [
           {
             "name": "Standoff",
@@ -354,7 +354,7 @@
             "values": [
               "-"
             ],
-            "notes": "Bonus stacks additively to Ruinous Extension\nThis bonus has no effect on Incarnon Form"
+            "notes": "Bonus stacks additively to Ruinous Extension.\nThis bonus has no effect on Incarnon Form."
           },
           {
             "name": "Mercenary Chamber",
@@ -362,7 +362,7 @@
             "values": [
               "-"
             ],
-            "notes": "This bonus not affect Incarnon form"
+            "notes": "This bonus has no effect on Incarnon Form."
           },
           {
             "name": "Resonant Restore",
@@ -512,11 +512,11 @@
           },
           {
             "name": "Critical Parallel",
-            "desc": "Increase Base Critical Chance by +X.\nIncrease Base Critical Damage Multiplier by +Y.",
+            "desc": "Increase Base Critical Chance by +X.\nIncrease Base Critical Damage Multiplier by 1.0x.",
             "values": [
-              "X = 15%\nY = 1.0x",
-              "X = 14%\nY = 1.0x",
-              "X = 12%\nY = 1.0x"
+              "X = 15%",
+              "X = 14%",
+              "X = 12%"
             ],
             "notes": "-"
           }
@@ -557,7 +557,7 @@
               "X = 90",
               "X = 34"
             ],
-            "notes": "-"
+            "notes": "Parry Angle bonus is not affected by the percentage increase from Riven Mods."
           },
           {
             "name": "Swordsman's Flourish",
@@ -789,11 +789,11 @@
           },
           {
             "name": "Crimson Overture",
-            "desc": "Increase Base Damage by +X.\nOn Kill: Increase Base Damage by +2 and +20% Ammo Efficiency for 5 seconds. Stacks up to Yx",
+            "desc": "Increase Base Damage by +X.\nOn Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x.",
             "values": [
-              "X = 12\nY = 4",
-              "X = 0\nY = 3",
-              "X = 0\nY = 3"
+              "X = 12",
+              "X = 0",
+              "X = 0"
             ],
             "notes": "-"
           }
@@ -907,7 +907,7 @@
               "X = 12\nY = 34",
               "X = 4\nY = 38"
             ],
-            "notes": "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count."
+            "notes": "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.\nThere is a noticeable drop in the damage buff when using Itzal's Penumbra."
           },
           {
             "name": "Munitions Grit",
@@ -956,7 +956,7 @@
               "-",
               "-"
             ],
-            "notes": "The bonus does not apply to the Incarnon form.\nA second target does not need to be hit, the bullet just has to have some amount of punch-through."
+            "notes": "The bonus does not apply to the Incarnon form."
           }
         ]
       },
@@ -983,7 +983,7 @@
               "X = 3.0x",
               "X = 3.0x"
             ],
-            "notes": "The critical damage increase is added as base critical damage and will be affected by mods.\nCondition is affected by the critical chance increase effect of Puncture status."
+            "notes": "The critical damage increase is added as base critical damage and will be affected by mods.\nCondition is affected by the critical chance increase effects such as Harrow's Covenant, Puncture status, Galvanized Scope and Primary Acuity."
           },
           {
             "name": "Survivor's Edge",
@@ -1080,7 +1080,7 @@
         "perks": [
           {
             "name": "Enough for Everyone",
-            "desc": "+80% Ammo efficiency when 6 enemies are within 6m.",
+            "desc": "+75% Ammo efficiency when 6 enemies are within 6m.",
             "values": [
               "-",
               "-"
@@ -1441,7 +1441,7 @@
         "perks": [
           {
             "name": "Crimson Overture",
-            "desc": "Increase Base Damage by +X.\nOn Kill: +20% Ammo Efficiency for 5s. Stacks up to 4x.",
+            "desc": "Increase Base Damage by +X.\nOn Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x.",
             "values": [
               "X = 8",
               "X = 6"
@@ -1635,12 +1635,12 @@
         "perks": [
           {
             "name": "Incarnon Form",
-            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nHeavy Attacks spawn ghostly rapiers\n+100% Melee Damage\n+20% Sprint Speed\n+20% Parkour Velocity\n+10% Puncture Damage per Heavy Attack kill, up to 300% while transformed",
+            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nHeavy Attacks summon 5 spectral rapiers with that fly forward for 2 seconds.\n+100% Melee Damage\n+20% Sprint Speed\n+20% Parkour Velocity\n+10% Puncture Damage per Heavy Attack kill, up to 300% while transformed",
             "values": [
-              "-",
-              "-"
+              "5x Spectral Rapiers\nBase Damage: 711\nCrit Chance: 28%\nCrit Mult: 2.0x",
+              "5x Spectral Rapiers\nBase Damage: 765\nCrit Chance: 32%\nCrit Mult: 3.0x"
             ],
-            "notes": "Heavy Attacks summon 5 spectral rapiers that fly forward."
+            "notes": ""
           }
         ]
       },
@@ -1654,7 +1654,7 @@
               "X = 50",
               "X = 40"
             ],
-            "notes": "Heavy Attack Wind Up Speed bonus is additive to other sources of Heavy Attack Wind Up Speed such as Killing Blow."
+            "notes": "Heavy Attack Wind Up Speed bonus is additive to other sources of Heavy Attack Wind Up Speed such as Killing Blow.\nBonus base damage is not applied to the melee or the spectral rapiers."
           },
           {
             "name": "Piercing Stature",
@@ -1663,7 +1663,7 @@
               "X = 50",
               "X = 40"
             ],
-            "notes": "Status Chance bonus is additive to other sources of Status Chance such as Melee Prowess and Weeping Wounds."
+            "notes": "Status Chance bonus is additive to other sources of Status Chance such as Melee Prowess and Weeping Wounds.\nStacks have independent timers, and the oldest one is replaced when a Puncture proc occurs while at 5 stacks.\nBonus base damage is not applied to the melee or the spectral rapiers."
           }
         ]
       },
@@ -1727,7 +1727,7 @@
               "-",
               "-"
             ],
-            "notes": "-"
+            "notes": "The maximum effect is reached when weapon status chance is at 140%.\nDestreza requires +900% status chance to hit max, for a base crit chance of 63%.\nDestreza Prime requires +600% status chance to hit max, for a base crit chance of 67%."
           }
         ]
       }
@@ -1842,11 +1842,11 @@
         "perks": [
           {
             "name": "Incarnon Form",
-            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nKills create a Toxin Damage field\n+100% Melee Damage\n+20% Sprint Speed\n+20% to Bullet Jump",
+            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nKills create a Toxin Damage field\n+100% Melee Damage\n+20% Sprint Speed\n+20% to Parkour Velocity",
             "values": [
               "-"
             ],
-            "notes": "Fields do 350 Toxin damage (increased to 440 by EVO2) and last for 7 seconds.\nFields will be created by any kills made Dual Ichor's attacks or status damage, both from the weapon itself and from other fields that have been created. This allows for fields to create other fields in a loop so long as they continue getting kills before disappearing.\nFields have 0% Critical Chance, 1x Critical Damage, 4m range and 50% Status Chance.\nCritical Chance cannot be increased, even with flat buffs like Arcane Avenger, Cat's Eye, or Wrathful Advance, or enemy debuffs like Shadow Haze.\nRange is not affected by melee range mods like Reach.\nStatus Chance is not affected by mods (including Proton Snap) or the Absolute Valor evolution.\nStatus Duration can be increased, such as by Lasting Sting.\nDamage is affected by melee damage buffs such as Pressure Point and Incarnon form's innate +100% Melee Damage.\nClouds are not affected by Condition Overload.\nDamage is affected by all elemental damage buffs such as Fever Strike and Molten Impact, increasing its damage and changing its damage type as expected.\nDamage is affected by faction damage bonuses such as Smite Grineer, and will correctly double dip on status procs made by the fields.\nDamage is affected by status damage buffs such as Melee Elementalist.\nDamage is affected by Stealth Damage Bonus (+700%).\nStatuses inflicted by fields will not be spread by Melee Influence."
+            "notes": "Fields do 350 Toxin damage (increased to 440 by EVO2) and last for 7 seconds.\nFields will be created by any kills made Dual Ichor's attacks or status damage, both from the weapon itself and from other fields that have been created. This allows for fields to create other fields in a loop so long as they continue getting kills before disappearing.\nFields have 0% Critical Chance, 1x Critical Damage, 4m range and 50% Status Chance.\nCritical Chance cannot be increased, even with flat buffs like Arcane Avenger, Cat's Eye, or Wrathful Advance, or enemy debuffs like Shadow Haze.\nRange is not affected by melee range mods like Reach.\nStatus Chance is not affected by mods (including Proton Snap) or the Absolute Valor evolution.\nStatus Duration can be increased (note that the toxin field created by the incarnon form is not considered a status effect) such as by Lasting Sting.\nDamage is affected by melee damage buffs such as Pressure Point and Incarnon form's innate +100% Melee Damage.\nFields are not affected by Condition Overload.\nDamage is affected by all elemental damage buffs such as Fever Strike and Molten Impact, increasing its damage and changing its damage type as expected.\nDamage is affected by faction damage bonuses such as Smite Grineer, and will correctly double dip on status procs made by the fields.\nStatuses inflicted by fields are affected by status damage buffs such as Melee Elementalist.\nDamage is affected by Stealth Damage Bonus (+700%).\nStatuses inflicted by fields will not be spread by Melee Influence."
           }
         ]
       },
@@ -1872,7 +1872,7 @@
         ]
       },
       {
-        "challenge": "Activate this weapon's Incarnon form 6 times in a mission",
+        "challenge": "Activate this weapon's Incarnon form 6 times",
         "perks": [
           {
             "name": "Orokin Reach",
@@ -1966,7 +1966,7 @@
             "values": [
               "-"
             ],
-            "notes": "The multishot bonus stacks additively with multishot mods such as Barrel Diffusion."
+            "notes": "The multishot bonus stacks additively with multishot mods such as Barrel Diffusion.\nThis effect remains active until the end of the mission."
           }
         ]
       },
@@ -2016,7 +2016,7 @@
             "values": [
               "-"
             ],
-            "notes": "Currently does not work."
+            "notes": ""
           },
           {
             "name": "Ripper Rounds",
@@ -2042,13 +2042,13 @@
         "perks": [
           {
             "name": "Incarnon Form",
-            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nIncarnon Form gains Heavy Slam Efficiency and leaves behind Heat Damage fields after Heavy Slams.\n+100% Melee Damage\n+25% Sprint Speed\n+25% to Bullet Jump",
+            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nIncarnon Form gains 90% Heavy Slam Efficiency and leaves behind Heat Damage fields after Heavy Slams.\n+100% Melee Damage\n+25% Sprint Speed\n+25% to Bullet Jump",
             "values": [
               "-",
               "-",
               "-"
             ],
-            "notes": "Heavy Slams receive 90% Heavy Attack Efficiency.\nField does 50 Heat damage every second for 7 seconds.\nField has 0% Critical Chance, 1x Critical Damage, 5m range and 50% Status Chance.\nStatus Chance is not affected by the Absolute Dominion evolution or mods.\nField damage is affected by elemental mods, melee damage mods, and faction mods.\nField damage is not affected by combo multiplier.\nField's radius is not affected by range mods such as Reach or the Moonrise Velocity evolution.\nField's duration is not affected by status duration mods such as Lasting Sting.\nField can trigger and benefit from Melee Influence."
+            "notes": "Field does 50 Heat damage every second for 7 seconds.\nField has 0% Critical Chance, 1x Critical Damage, 5m range and 50% Status Chance.\nStatus Chance is not affected by the Absolute Dominion evolution or mods.\nField damage is increased by melee damage mods and and faction mods, but not Heavy Attack damage mods.\nField damage is increased by elemental damage mods.\nField's innate Heat element will combine with elemental mods. Elemental mods will influence the Damage Distribution of the field's status procs.\nField damage is not affected by combo multiplier.\nField's radius is not affected by range mods such as Reach or the Moonrise Velocity evolution.\nField's duration is not affected by status duration mods such as Lasting Sting.\nField can trigger and benefit from Melee Influence."
           }
         ]
       },
@@ -2098,7 +2098,7 @@
               "-",
               "-"
             ],
-            "notes": "-"
+            "notes": "Does not negatively impact the 90% Heavy Slam Efficiency from Incarnon Form."
           },
           {
             "name": "Standoff",
@@ -2133,7 +2133,7 @@
               "-",
               "-"
             ],
-            "notes": "-"
+            "notes": "Can apply to any attack, including Heavy attacks and Heavy Slams, if user is sliding at the time of strike.\nSliding during a Heavy Slam requires sliding at precisely the time before the attack lands, and has a tighter window than a slam roll-cancel."
           },
           {
             "name": "Absolute Dominion",
@@ -2486,105 +2486,7 @@
       }
     ]
   },
-  "Hate Incarnon Genesis": {
-    "weapons": [
-      "Hate"
-    ],
-    "tiers": [
-      {
-        "challenge": null,
-        "perks": [
-          {
-            "name": "Incarnon Form",
-            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nForward and Neutral Combos embed explosive blades.\n+100% Melee Damage\n+20% Sprint Speed\n+20% to Parkour Velocity",
-            "values": [
-              "-"
-            ],
-            "notes": "Forward and Neutral Combos in Incarnon Form will launch 1 spectral blade towards the crosshair that explode 0.4 seconds after impact, dealing Heat damage in a 3 meter radius.\nAll hits are affected by the stance multiplier of the attack that launched the blade.\nDirect hits can headshot.\nProjectiles and explosions are silent.\nExplosions do not self stagger.\nDirect hits of spectral blades and explosions are affected by universal base damage sources like Vigorous Swap, Holster Amp, Arcane Arachne, Vex Armor and Amp.\nDirect hit damage is affected by Condition Overload, but not the explosions.\nDamage is not affected by the damage increase on Evolution 2, Incarnon form's innate +100% melee damage, or melee damage bonuses like Pressure Point."
-          }
-        ]
-      },
-      {
-        "challenge": "Complete a solo mission with this weapon equipped",
-        "perks": [
-          {
-            "name": "Swordsman's Flourish",
-            "desc": "Increase Base Damage by +30.\nWith Melee Weapon Equipped: +100% Combo Count Chance",
-            "values": [
-              "-"
-            ],
-            "notes": "Combo Count Chance bonus requires manually equipping the melee, either by holding the weapon swap key (default F) or going into a mission with only the melee weapon equipped.\nCombo Count Chance bonus does not affect quickswap melee attacks."
-          },
-          {
-            "name": "Stalker's Legacy",
-            "desc": "Increase Base Damage by +30.\nWith Dread and Despair equipped: +30 Initial Combo.",
-            "values": [
-              "-"
-            ],
-            "notes": "-"
-          }
-        ]
-      },
-      {
-        "challenge": "Activate this weapon's Incarnon form 6 times in a mission",
-        "perks": [
-          {
-            "name": "Orokin Reach",
-            "desc": "+0.8 Range",
-            "values": [
-              "-"
-            ],
-            "notes": "-"
-          },
-          {
-            "name": "Swift Break",
-            "desc": "+60% Heavy Attack Wind Up Speed",
-            "values": [
-              "-"
-            ],
-            "notes": "-"
-          },
-          {
-            "name": "Resolute Force",
-            "desc": "+10s Combo Duration",
-            "values": [
-              "-"
-            ],
-            "notes": "-"
-          }
-        ]
-      },
-      {
-        "challenge": "Perform 20 Finisher Attacks with only a Melee Weapon equipped",
-        "perks": [
-          {
-            "name": "Absolute Valor",
-            "desc": "Increase Base Critical Chance by +10%.",
-            "values": [
-              "-"
-            ],
-            "notes": "-"
-          },
-          {
-            "name": "Absolute Dominion",
-            "desc": "Increase Base Status Chance by +20%.",
-            "values": [
-              "-"
-            ],
-            "notes": "-"
-          },
-          {
-            "name": "Subtle Force",
-            "desc": "Increase Base Critical Chance by +6%.\nIncrease Base Status Chance by +10%.",
-            "values": [
-              "-"
-            ],
-            "notes": "-"
-          }
-        ]
-      }
-    ]
-  },
+  "Hate Incarnon Genesis": null,
   "Kunai Incarnon Genesis": {
     "weapons": [
       "Kunai",
@@ -2621,8 +2523,8 @@
             "name": "Sage's Resolve",
             "desc": "Increase Base Damage by +X\nWith Channeled Ability active: +100% Multishot.",
             "values": [
-              "X = 70",
-              "X = 80"
+              "X = 80",
+              "X = 70"
             ],
             "notes": "-"
           }
@@ -3175,7 +3077,7 @@
             "values": [
               "-"
             ],
-            "notes": "-"
+            "notes": "Will trigger on Mercy kills even while using an Exalted Melee such as Exalted Blade."
           }
         ]
       },
@@ -3269,7 +3171,7 @@
               "X = 50",
               "X = 10"
             ],
-            "notes": "-"
+            "notes": "Bonus base damage does not function."
           },
           {
             "name": "Armored Finisher",
@@ -3278,7 +3180,7 @@
               "x = 50",
               "X = 10"
             ],
-            "notes": "Finisher Damage bonus is additive to other sources of Finisher Damage such as Finishing Touch."
+            "notes": "Bonus base damage does not function.\nFinisher Damage bonus is additive to other sources of Finisher Damage such as Finishing Touch."
           }
         ]
       },
@@ -3364,7 +3266,7 @@
               "-",
               "-"
             ],
-            "notes": "Kills create a dagger that orbits the player, then seek an enemy within 15 meters, applying 10 Cold stacks to the target, then exploding in a 4m radius and applying 1 Cold stack to nearby enemies.\nUp to 6 daggers can be active at once.\nSpectral dagger hits do not add to the melee combo counter.\nDirect hits of spectral daggers and explosions are affected by universal base damage sources.\nDirect hits of spectral daggers are affected by Condition Overload, while the explosions are not.\nCondition Overload effects are multiplicative to sources of universal base damage.\nDirect hits of spectral daggers and explosions are not affected by melee damage bonuses like Incarnon form's innate +100% melee damage, Pressure Point, and Arcane Fury.\nSpectral Daggers can activate Melee Influence's buff, but do not benefit from it.\nKills from the spectral daggers do not generate new daggers, but kills from Melee Influence do."
+            "notes": "Kills create a spectral dagger that orbits the player, then seeks an enemy within 15 meters. Daggers deal damage and apply 10 forced Cold stacks to the target, then explode in a 4m radius, dealing AoE damage and applying 1 forced Cold stack to enemies hit.\nUp to 6 daggers can be active at once.\nDagger hits do not add to the melee combo counter.\nKills from the daggers will not generate new daggers, but kills from status procs created by daggers will.\nDagger direct hits and explosions are not affected by melee damage bonuses, such as Incarnon form's innate +100% melee damage, Pressure Point, or Arcane Fury.\nHowever, direct hits and explosions are affected by universal base damage sources, such as Arcane Arachne and Vex Armor.\nDirect hits of daggers are affected by Condition Overload, while the explosions are not.\nCondition Overload effects are multiplicative to sources of universal base damage.\nDagger seek range and AoE radius are not affected by melee range mods such as Reach.\nDagger direct hit and AoE damage are affected by faction damage, elemental damage, critical stats, status stats, and most other effects.\nDagger damage type can be changed with elemental mods.\nModded elements will not change the element type of the forced cold procs, which are applied separately from natural status procs from the daggers.\nDagger direct hits and AoEs can activate Melee Influence's buff, but only statuses procced from the dagger AoE will be spread by the effect.\nForced cold procs will not be spread.\nDaggers can benefit from Melee Careen's damage multiplier against frozen enemies, if the enemy is already frozen."
           }
         ]
       },
@@ -3387,7 +3289,7 @@
               "X = 60\nY = 8%",
               "X = 20\nY = 6%"
             ],
-            "notes": "-"
+            "notes": "When the Status Damage buff expires, one stack is lost and the buff duration resets."
           }
         ]
       },
@@ -3709,7 +3611,7 @@
           },
           {
             "name": "King's Gambit",
-            "desc": "Increase Base Damage by +X (Sicarus) / +X (Prime)\nx0 Critical Chance on Bodyshots, +150% Critical Chance on Weakpoint Hits.",
+            "desc": "Increase Base Damage by +X.\nx0 Critical Chance on Bodyshots, +150% Critical Chance on Weakpoint Hits.",
             "values": [
               "X = 50",
               "X = 40"
@@ -3979,7 +3881,7 @@
         ]
       },
       {
-        "challenge": "Kill 10 enemies within 8 seconds 10 times",
+        "challenge": "Kill 10 enemies within 8 seconds 10 times in one mission",
         "perks": [
           {
             "name": "Fresh Havoc",
@@ -4556,7 +4458,7 @@
           },
           {
             "name": "Reaper's Plenty",
-            "desc": "On Headshot: +100% Ammo Efficiency for 2s.",
+            "desc": "On Headshot: Infinite Ammo for 2s.",
             "values": [
               "-",
               "-"
@@ -4583,7 +4485,7 @@
               "-",
               "-"
             ],
-            "notes": "Fires projectiles that embed for 2.5 seconds, dealing Cold damage three times with a forced Cold Status Effect on each hit. On headshots, explodes in a 6.7 meter radius after a 0.4 second delay, dealing pure Cold damage. Incarnon Form has higher Critical Chance, but with reduced Fire Rate and can no longer Punch Through."
+            "notes": "Incarnon Form has higher Critical Chance, but with reduced Fire Rate and can no longer Punch Through.\nFires projectiles which deal 150 Cold direct hit damage, then embed an orb which instantly deals an additional 25 Cold AoE damage in a ~0.5m radius with a guaranteed Cold proc. On body shots, the orb remains embedded for 2.5s, dealing another 2 ticks of 25 AoE damage before disappearing. On headshots, the orb instead explodes after a 0.4s delay, dealing 2 simultaneous hits of 150 Cold damage in a 6.7m AoE, each with a guaranteed Cold proc.\nDirect hit, orb embed, and orb AoE explosion damage are all affected by EVO2's base damage increase.\nAlso affected as expected by all modded bonuses, such as multishot, base damage, elemental damage, critical / status stats, etc.\nForced Cold procs cannot be changed with elemental mods.\nOrb embed and explosion damage do not increase sniper combo, but are affected by the sniper combo damage multiplier.\nProjectiles have a flight speed of 300m/s.\nAs the weapon is normally hitscan, it is unable to equip Terminal Velocity.\nHeadshot AoE has 70% damage falloff, dealing 30% damage at the edge of its range."
           }
         ]
       },
@@ -4652,7 +4554,7 @@
               "-",
               "-"
             ],
-            "notes": "Bonus is additive with Target Acquired, Vectis's Scope bonus, and similar bonuses."
+            "notes": "Bonus is additive with Vectis's Scope bonus, Target Acquired, Primary Deadhead, and similar bonuses."
           },
           {
             "name": "Critical Parallel",
@@ -4670,7 +4572,7 @@
               "-",
               "-"
             ],
-            "notes": "Maximum Base Status Chance increase is gained at 134% Critical Chance."
+            "notes": "Maximum Base Status Chance increase is gained at 134% total Critical Chance, requiring +345% Critical Chance to reach.\nCritical chance from Primary Acuity does not work, however Galvanized Scope does."
           }
         ]
       }

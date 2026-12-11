@@ -21546,4 +21546,228 @@ const MODS = [
     baseDrain:  6,
     levelStats: [["Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 12s."],["Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 15s."],["Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 18s."],["Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 20s."]],
   },
+  {
+    name:       "Caustic Ruinate",
+    category:   "Shotgun Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Madurai",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Caustic Induction",
+    category:   "Primary Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Madurai",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Caustic Fortuity",
+    category:   "Secondary Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Madurai",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Caustic Span",
+    category:   "Melee Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Madurai",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Caustic Barillet",
+    category:   "Arch-Gun Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Madurai",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Caustic Severity",
+    category:   "Arch-Melee Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Madurai",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Caustic Bloodlust",
+    category:   "???", // ← check category
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Madurai",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Primed Polar Magazine",
+    category:   "Arch-Gun Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    10,
+    polarity:   "Vazarin",
+    rarity:     "Legendary",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  4,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Rakhali's Charge",
+    category:   "Warframe Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    3,
+    polarity:   "Zenurik",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  true,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Sensate Barrel",
+    category:   "Arch-Gun Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    5,
+    polarity:   "Naramon",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Sensate Claws",
+    category:   "???", // ← check category
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    5,
+    polarity:   "Naramon",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Sensate Edge",
+    category:   "Arch-Melee Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    5,
+    polarity:   "Naramon",
+    rarity:     "Rare",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Sensate Rounds",
+    category:   "Primary Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    5,
+    polarity:   "Naramon",
+    rarity:     "Uncommon",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Sensate Shell",
+    category:   "Shotgun Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    5,
+    polarity:   "Naramon",
+    rarity:     "Uncommon",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Sensate Shot",
+    category:   "Secondary Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    5,
+    polarity:   "Naramon",
+    rarity:     "Uncommon",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
+  {
+    name:       "Sensate Strike",
+    category:   "Melee Mod", // TODO: verify
+    drops:      null, // TODO: fill when WFCD has this mod
+    maxRank:    5,
+    polarity:   "Naramon",
+    rarity:     "Uncommon",
+    isExilus:   false,
+    tradable:   true,
+    compatName: null, // TODO: fill when WFCD has this mod
+    isAugment:  false,
+    baseDrain:  6,
+    levelStats: null, // TODO: fill when WFCD has this mod
+  },
 ];
