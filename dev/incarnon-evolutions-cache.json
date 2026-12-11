@@ -2486,7 +2486,105 @@
       }
     ]
   },
-  "Hate Incarnon Genesis": null,
+  "Hate Incarnon Genesis": {
+    "weapons": [
+      "Hate"
+    ],
+    "tiers": [
+      {
+        "challenge": null,
+        "perks": [
+          {
+            "name": "Incarnon Form",
+            "desc": "Reach 6x Combo and then Heavy Attack to activate Incarnon Form.\nForward and Neutral Combos embed explosive blades.\n+100% Melee Damage\n+20% Sprint Speed\n+20% to Parkour Velocity",
+            "values": [
+              "-"
+            ],
+            "notes": "Forward and Neutral Combos in Incarnon Form will launch 1 spectral blade towards the crosshair that explode 0.4 seconds after impact, dealing Heat damage in a 3 meter radius.\nAll hits are affected by the stance multiplier of the attack that launched the blade.\nDirect hits can headshot.\nProjectiles and explosions are silent.\nExplosions do not self stagger.\nDirect hits of spectral blades and explosions are affected by universal base damage sources like Vigorous Swap, Holster Amp, Arcane Arachne, Vex Armor and Amp.\nDirect hit damage is affected by Condition Overload, but not the explosions.\nDamage is not affected by the damage increase on Evolution 2, Incarnon form's innate +100% melee damage, or melee damage bonuses like Pressure Point."
+          }
+        ]
+      },
+      {
+        "challenge": "Complete a solo mission with this weapon equipped",
+        "perks": [
+          {
+            "name": "Swordsman's Flourish",
+            "desc": "Increase Base Damage by +30.\nWith Melee Weapon Equipped: +100% Combo Count Chance",
+            "values": [
+              "-"
+            ],
+            "notes": "Combo Count Chance bonus requires manually equipping the melee, either by holding the weapon swap key (default F) or going into a mission with only the melee weapon equipped.\nCombo Count Chance bonus does not affect quickswap melee attacks."
+          },
+          {
+            "name": "Stalker's Legacy",
+            "desc": "Increase Base Damage by +30.\nWith Dread and Despair equipped: +30 Initial Combo.",
+            "values": [
+              "-"
+            ],
+            "notes": "-"
+          }
+        ]
+      },
+      {
+        "challenge": "Activate this weapon's Incarnon form 6 times in a mission",
+        "perks": [
+          {
+            "name": "Orokin Reach",
+            "desc": "+0.8 Range",
+            "values": [
+              "-"
+            ],
+            "notes": "-"
+          },
+          {
+            "name": "Swift Break",
+            "desc": "+60% Heavy Attack Wind Up Speed",
+            "values": [
+              "-"
+            ],
+            "notes": "-"
+          },
+          {
+            "name": "Resolute Force",
+            "desc": "+10s Combo Duration",
+            "values": [
+              "-"
+            ],
+            "notes": "-"
+          }
+        ]
+      },
+      {
+        "challenge": "Perform 20 Finisher Attacks with only a Melee Weapon equipped",
+        "perks": [
+          {
+            "name": "Absolute Valor",
+            "desc": "Increase Base Critical Chance by +10%.",
+            "values": [
+              "-"
+            ],
+            "notes": "-"
+          },
+          {
+            "name": "Absolute Dominion",
+            "desc": "Increase Base Status Chance by +20%.",
+            "values": [
+              "-"
+            ],
+            "notes": "-"
+          },
+          {
+            "name": "Subtle Force",
+            "desc": "Increase Base Critical Chance by +6%.\nIncrease Base Status Chance by +10%.",
+            "values": [
+              "-"
+            ],
+            "notes": "-"
+          }
+        ]
+      }
+    ]
+  },
   "Kunai Incarnon Genesis": {
     "weapons": [
       "Kunai",

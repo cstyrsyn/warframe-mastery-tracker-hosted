@@ -26,7 +26,10 @@ const DATA_INCARNONS = path.join(__dirname, '..', 'data', 'data-incarnons.js');
 const OUT_JSON         = path.join(__dirname, 'incarnon-evolutions-cache.json');
 const BACKUP_DIR       = path.join(__dirname, 'backups', 'incarnon-evolutions');
 const KEEP_BACKUPS      = 5;
-const CRLF              = '\r\n'; // data-incarnons.js is CRLF throughout — match it
+// Line ending for generated text: whatever data-incarnons.js already uses (it has been LF
+// since June 2026; forcing CRLF produced a mixed-ending file).
+let CRLF = '\n';
+function detectEol(src) { CRLF = /\r\n/.test(src.slice(0, 2000)) ? '\r\n' : '\n'; }
 
 // ── Backup / revert ───────────────────────────────────────────────────────────
 
@@ -192,7 +195,8 @@ function expandToSlots(cells, totalSlots) {
 }
 
 // Returns { weapons: [variantName,...], tiers: [{ challenge, perks: [{name,desc,values,notes}] }] } or null.
-function parseEvolutions(wikitext) {
+// genesisName is used only for single-weapon tables, whose header has no per-weapon columns.
+function parseEvolutions(wikitext, genesisName = '') {
   const tableText = extractEvolutionsTable(wikitext);
   if (!tableText) return null;
   const rows = parseTableRows(tableText);
@@ -209,8 +213,16 @@ function parseEvolutions(wikitext) {
     const m = c.raw.match(/\{\{\s*Weapon\s*\|\s*([^|}]+)/i);
     return m ? m[1].trim() : stripWikitext(c.raw);
   }).filter(Boolean);
+  // Single-weapon layout ("Evolution" | "Notes" header, rows are name | desc | notes): there are
+  // no value columns, so treat it as one variant named after the Genesis, with values '-'.
+  let singleWeapon = false;
+  if (weaponNames.length === 0) {
+    const base = genesisName.replace(/ Incarnon Genesis$/, '').trim();
+    if (!base) return null;
+    weaponNames.push(base);
+    singleWeapon = true;
+  }
   const n = weaponNames.length;
-  if (n === 0) return null;
 
   const tiers = [];
   let currentTier = null;
@@ -248,7 +260,7 @@ function parseEvolutions(wikitext) {
     currentTier.perks.push({
       name: stripWikitext(nameCell.raw),
       desc: stripWikitext(descCell.raw),
-      values: expandToSlots(valueCells, n),
+      values: singleWeapon ? ['-'] : expandToSlots(valueCells, n),
       notes: notesCellRaw ? stripWikitext(notesCellRaw.raw) : '',
     });
   }
@@ -356,6 +368,7 @@ async function main() {
   if (args.includes('--revert')) { revert(); return; }
 
   const src = fs.readFileSync(DATA_INCARNONS, 'utf-8');
+  detectEol(src);
   const allGenesis = extractGenesisNames(src);
   const targets = single ? [single] : allGenesis;
   console.log(`Processing ${targets.length} Incarnon Genesis page${targets.length === 1 ? '' : 's'}`);
@@ -374,19 +387,19 @@ async function main() {
     try {
       const wikitext = await fetchWikitext(name);
       if (!wikitext) {
-        console.log('page not found');
-        existing[name] = null;
+        console.log('page not found' + (existing[name] ? ' — keeping previously scraped data' : ''));
+        if (!existing[name]) existing[name] = null;
         missing++;
       } else {
-        const evo = parseEvolutions(wikitext);
+        const evo = parseEvolutions(wikitext, name);
         if (evo) {
           const tierSummary = evo.tiers.map(t => t.perks.length).join('/');
           console.log(`${evo.weapons.length} variant(s), ${evo.tiers.length} tiers (${tierSummary} perks)`);
           existing[name] = evo;
           ok++;
         } else {
-          console.log('Evolutions table not found/unparsable');
-          existing[name] = null;
+          console.log('Evolutions table not found/unparsable' + (existing[name] ? ' — keeping previously scraped data' : ''));
+          if (!existing[name]) existing[name] = null;
           missing++;
         }
       }
@@ -411,7 +424,8 @@ async function main() {
   saveBackup();
   const mapContent = buildMapContent(existing);
   const updatedSrc = fs.readFileSync(DATA_INCARNONS, 'utf-8'); // re-read in case backup step matters
-  const updated = spliceIntoDataFile(updatedSrc, mapContent);
+  // Normalise to one line-ending style (an earlier CRLF-only version left the file mixed).
+  const updated = spliceIntoDataFile(updatedSrc, mapContent).replace(/\r?\n/g, CRLF);
   fs.writeFileSync(DATA_INCARNONS, updated, 'utf-8');
   console.log(`Updated → ${DATA_INCARNONS}`);
   console.log('Done.');
