@@ -3987,6 +3987,12 @@ function toggleDd(id) {
   if (!isOpen) {
     panel.classList.add('open');
     panel.closest('.sdd').querySelector('.sdd-trigger').classList.add('open');
+    // Near the right edge (narrow screens): anchor to the trigger's right side instead.
+    // Both measurements are screen pixels, so this comparison needs no zoom correction.
+    panel.classList.remove('sdd-right');
+    if (panel.getBoundingClientRect().right > document.documentElement.clientWidth - 8) {
+      panel.classList.add('sdd-right');
+    }
     const inp = panel.querySelector('.sdd-search');
     if (inp) { inp.value = ''; filterDdOpts(inp, id + '-panel'); inp.focus(); }
   }

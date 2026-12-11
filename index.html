@@ -197,7 +197,7 @@ body.topbar-mode #tabs .tabtext { padding: 0 14px; border-left: none; border-bot
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 #ctrl-row2 {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 #search {
   flex: 1; min-width: 140px;
@@ -873,9 +873,11 @@ body.topbar-mode #tabs .tabtext { padding: 0 14px; border-left: none; border-bot
   position: absolute; z-index: 200; top: calc(100% + 4px); left: 0;
   min-width: 180px; background: var(--surface); border: 1px solid var(--gold-dim);
   border-radius: 5px; box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  max-width: calc(100vw / var(--zoom, 1) - 24px);
   display: none;
 }
 .sdd-panel.open { display: block; }
+.sdd-panel.sdd-right { left: auto; right: 0; }
 .sdd-search-wrap { padding: 6px; border-bottom: 1px solid var(--border-soft); }
 .sdd-search {
   width: 100%; box-sizing: border-box;
@@ -1561,6 +1563,49 @@ body.topbar-mode #tabs .tabtext { padding: 0 14px; border-left: none; border-bot
 .dc-section { margin-bottom: 20px; }
 .dc-section-hdr { display: flex; align-items: baseline; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--gold-dim); cursor: pointer; user-select: none; }
 .dc-section-hdr:hover { border-bottom-color: var(--gold); }
+
+/* ── SMALL SCREENS / TOUCH (see mobile-review.md) ── */
+@media (max-width: 600px) {
+  /* List view: let each row wrap instead of forcing the page to scroll sideways */
+  .list-row, .list-row .card-front { flex-wrap: wrap; gap: 8px 12px; }
+  .list-row .list-name-col { min-width: 0; flex: 1 1 100%; }
+  .list-row .card-obtain-row { flex: 1 1 100%; }
+  .list-row .card-row { width: auto; flex: 1 1 160px; }
+  .list-row .card-xp, .list-row .qbtns { min-width: 0; }
+}
+@media (max-width: 540px) {
+  /* Header: badges + menu on one row, progress bar on its own row below */
+  #app-title { padding: 8px 12px 6px; font-size: 18px; }
+  #hdr { padding: 8px 12px; column-gap: 12px; }
+  #mr-badge, #pot-badge { padding: 6px 10px; min-width: 64px; }
+  #mr-rank, #pot-rank { font-size: 17px; }
+  #xp-total { font-size: 15px; }
+  #hdr-btns { margin-left: auto; }
+  #pb-wrap { order: 10; flex-basis: 100%; min-width: 0; }
+}
+@media (max-width: 480px) {
+  /* Checklist / Kitgun resource rows: name + total on top, Have input + Need below */
+  .cl-res-row {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "name name total" "lbl input need";
+    row-gap: 4px;
+  }
+  .cl-res-name  { grid-area: name; }
+  .cl-res-total { grid-area: total; }
+  .cl-res-lbl   { grid-area: lbl; }
+  .cl-res-input { grid-area: input; max-width: 90px; }
+  .cl-res-need  { grid-area: need; }
+}
+@media (hover: none) and (pointer: coarse) {
+  /* Bigger tap targets on touch devices */
+  .qbtn { padding: 6px 10px; font-size: 11px; }
+  .qbtns, .list-row .qbtns { gap: 6px; }
+  .rank-slider { height: 6px; }
+  .rank-slider::-webkit-slider-thumb { width: 18px; height: 18px; }
+  .rank-slider::-moz-range-thumb { width: 18px; height: 18px; }
+  .list-row .rank-slider::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -5px; }
+  .list-row .rank-slider::-moz-range-thumb { width: 16px; height: 16px; }
+}
 </style>
 </head>
 <body>

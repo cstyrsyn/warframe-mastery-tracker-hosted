@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install and update dependencies
         working-directory: dev
@@ -56,12 +56,23 @@ jobs:
             echo "has_updates=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Open GitHub issue
+      # Keep one open issue: refresh it if it exists, otherwise create it. The Apply
+      # Content Updates workflow closes it via its PR.
+      - name: Open or update GitHub issue
         if: steps.check.outputs.has_updates == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          TITLE="Content gaps found — $(date -u '+%Y-%m-%d')"
           BODY=$(printf '```\n%s\n```' "$(cat /tmp/check-output.txt)")
-          gh issue create \
-            --title "Content gaps found — $(date -u '+%Y-%m-%d')" \
-            --body "$BODY"
+          ISSUE_NUM=$(gh issue list \
+            --search "in:title Content gaps found" \
+            --state open \
+            --json number \
+            --jq 'sort_by(.number) | last | .number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue edit "$ISSUE_NUM" --title "$TITLE" --body "$BODY"
+            gh issue comment "$ISSUE_NUM" --body "Re-checked $(date -u '+%Y-%m-%d'): report above refreshed."
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
