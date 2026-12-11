@@ -2,6 +2,11 @@ name: Apply Content Updates
 
 on:
   workflow_dispatch:
+    inputs:
+      accept_wiki:
+        description: 'Wiki-only warframes that are out in game, comma-separated (e.g. "Brysko,Kullervo Prime"). Leave blank for none.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -27,10 +32,17 @@ jobs:
           npm update @wfcd/items
 
       - name: Run update scripts with --apply
+        # The input goes through an env var, never interpolated into the script (no shell injection).
+        env:
+          ACCEPT_WIKI: ${{ inputs.accept_wiki }}
         run: |
           {
             echo "=== WARFRAMES ==="
-            node dev/update-warframes.js --apply || true
+            if [ -n "$ACCEPT_WIKI" ]; then
+              node dev/update-warframes.js --apply "--accept-wiki=$ACCEPT_WIKI" || true
+            else
+              node dev/update-warframes.js --apply || true
+            fi
             echo ""
             echo "=== WEAPONS ==="
             node dev/update-weapons.js --apply || true

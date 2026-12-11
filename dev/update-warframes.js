@@ -13,6 +13,10 @@
 //   node dev/update-warframes.js --apply      # insert stubs + write VAULTED_WF + ability changes
 //   node dev/update-warframes.js --images     # download images for detected new warframes
 //   node dev/update-warframes.js --revert     # restore most recent backup
+//   node dev/update-warframes.js --apply --accept-wiki "Brysko,Kullervo Prime"
+//                                             # also insert these wiki-only frames (released in game
+//                                             # but not yet in WFCD). Their lines get a WIKI_ONLY_MARK
+//                                             # comment; once WFCD lists them, --apply removes it.
 
 'use strict';
 
@@ -181,11 +185,37 @@ function deriveCategory(name) {
   return 'Base';
 }
 
+// Trailing comment on WARFRAMES lines accepted from the wiki before WFCD had them.
+const WIKI_ONLY_MARK = '// wiki-only: awaiting WFCD';
+
 // Build a stub data-items.js line — user must fill in the obtain string.
-function makeStubLine(name) {
+function makeStubLine(name, wikiOnly = false) {
   const cat      = deriveCategory(name);
   const tradable = cat === 'Prime' ? ',1' : '';
-  return `  ['${name}','${cat}','TODO: obtain method',30${tradable}],`;
+  return `  ['${name}','${cat}','TODO: obtain method',30${tradable}],` + (wikiOnly ? ` ${WIKI_ONLY_MARK}` : '');
+}
+
+// Names of WARFRAMES entries still carrying WIKI_ONLY_MARK.
+function getWikiOnlyMarked() {
+  if (!fs.existsSync(DATA_ITEMS)) return [];
+  const js = fs.readFileSync(DATA_ITEMS, 'utf-8');
+  const out = [];
+  for (const line of js.split('\n')) {
+    if (!line.includes(WIKI_ONLY_MARK)) continue;
+    const m = line.match(/^\s*\['([^']+)'/);
+    if (m) out.push(m[1]);
+  }
+  return out;
+}
+
+// Strip WIKI_ONLY_MARK from the given names' lines (they're now confirmed by WFCD).
+function clearWikiOnlyMarks(names) {
+  let js = fs.readFileSync(DATA_ITEMS, 'utf-8');
+  for (const name of names) {
+    const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    js = js.replace(new RegExp(`^(\\s*\\['${esc}',.*?)\\s*${WIKI_ONLY_MARK.replace(/[/]/g, '\\/')}`, 'm'), '$1');
+  }
+  fs.writeFileSync(DATA_ITEMS, js, 'utf-8');
 }
 
 // ── WFCD extraction ───────────────────────────────────────────────────────────
@@ -451,8 +481,13 @@ async function main() {
   const args     = process.argv.slice(2);
   const wfcdOnly = args.includes('--wfcd-only');
   const wikiOnly = args.includes('--wiki-only');
-  const showAll  = args.includes('--all');
   const apply    = args.includes('--apply');
+  // --accept-wiki "A,B" or --accept-wiki=A,B : wiki-only frames confirmed released by the user.
+  const awIdx    = args.findIndex(a => a === '--accept-wiki' || a.startsWith('--accept-wiki='));
+  const awRaw    = awIdx === -1 ? '' : (args[awIdx].includes('=') ? args[awIdx].split('=').slice(1).join('=') : (args[awIdx + 1] || ''));
+  const acceptWiki = new Set(awRaw.split(',').map(s => s.trim()).filter(Boolean));
+  // Accepting wiki-only frames needs the wiki list even when WFCD has new frames of its own.
+  const showAll  = args.includes('--all') || acceptWiki.size > 0;
   const doImages = args.includes('--images');
 
   if (args.includes('--revert')) { revert(); return; }
@@ -529,8 +564,24 @@ async function main() {
   const activeRelicItems = getActiveRelicItems();
   const confirmedNew     = newWarframes.filter(n => wfcdNames.has(n) || wikiOnly);
   const relicsCorroborated = newWarframes.filter(n => !wfcdNames.has(n) && !wikiOnly && activeRelicItems.has(n));
-  const unverifiedNew      = newWarframes.filter(n => !wfcdNames.has(n) && !wikiOnly && !activeRelicItems.has(n));
-  const readyToAdd         = [...confirmedNew, ...relicsCorroborated].sort();
+  const unverifiedAll      = newWarframes.filter(n => !wfcdNames.has(n) && !wikiOnly && !activeRelicItems.has(n));
+  const acceptedWikiOnly   = unverifiedAll.filter(n => acceptWiki.has(n));
+  const unverifiedNew      = unverifiedAll.filter(n => !acceptWiki.has(n));
+  const readyToAdd         = [...confirmedNew, ...relicsCorroborated, ...acceptedWikiOnly].sort();
+  const isAcceptedWikiOnly = n => acceptedWikiOnly.includes(n);
+  for (const n of acceptWiki) {
+    if (!acceptedWikiOnly.includes(n)) {
+      const why = existingNames.has(n) ? 'already in data-items.js'
+        : wfcdNames.has(n) || activeRelicItems.has(n) ? 'already confirmed — added without needing --accept-wiki'
+        : 'not found on the wiki (check the exact name)';
+      console.log(`  --accept-wiki: "${n}" ignored — ${why}`);
+    }
+  }
+
+  // Previously accepted wiki-only frames that WFCD now lists: their marker can go.
+  const wikiOnlyMarked   = getWikiOnlyMarked();
+  const nowInWfcd        = wikiOnlyMarked.filter(n => wfcdNames.has(n));
+  const stillAwaiting    = wikiOnlyMarked.filter(n => !wfcdNames.has(n));
 
   // Paired duo entries new to data-items.js (neither combined name nor any member present)
   const newPaired = wikiPaired.filter(p =>
@@ -547,7 +598,7 @@ async function main() {
     console.log('  None — data-items.js is up to date.');
   } else {
     if (readyToAdd.length) {
-      const src = n => wfcdNames.has(n) ? 'WFCD' : 'wiki+relics';
+      const src = n => wfcdNames.has(n) ? 'WFCD' : isAcceptedWikiOnly(n) ? 'wiki — accepted via --accept-wiki' : 'wiki+relics';
       console.log('  Confirmed new (will be inserted by --apply):');
       console.log();
       for (const name of readyToAdd) console.log(`  ${makeStubLine(name)}  // ${src(name)}`);
@@ -569,6 +620,7 @@ async function main() {
     }
     if (unverifiedNew.length) {
       console.log('  Wiki-only, not in WFCD or relics.js — may be unreleased, verify before adding:');
+      console.log('  (if released in game, re-run with --accept-wiki "Name,Name" to insert them)');
       console.log();
       for (const name of unverifiedNew) console.log(`  # ${makeStubLine(name)}`);
       console.log();
@@ -606,7 +658,7 @@ async function main() {
   const existingAbilities = getExistingAbilities();
   const abilityGaps = [];
 
-  for (const name of [...existingNames].sort()) {
+  for (const name of [...new Set([...existingNames, ...readyToAdd])].sort()) {
     if (existingAbilities.has(name)) continue;
     if (ALWAYS_EXCLUDE.has(name)) continue;
 
@@ -698,7 +750,7 @@ async function main() {
 
   // ── Apply ─────────────────────────────────────────────────────────
   const newStubs           = [
-    ...readyToAdd.map(n => makeStubLine(n)),
+    ...readyToAdd.map(n => makeStubLine(n, isAcceptedWikiOnly(n))),
     ...newPaired.map(p => makeStubLine(p.combinedName)),
   ];
   const hasNewWarframes    = newStubs.length > 0;
@@ -706,7 +758,19 @@ async function main() {
   const hasAbilityChanges  = autoApplicable.length > 0;
   const hasManualAbilities = abilityGaps.length > autoApplicable.length;
   const hasHelminthChanges = helminthGaps.length > 0;
-  const hasAnyChanges      = hasNewWarframes || hasVaultedChanges || hasAbilityChanges || hasHelminthChanges;
+  const hasWikiConfirmed   = nowInWfcd.length > 0;
+  const hasAnyChanges      = hasNewWarframes || hasVaultedChanges || hasAbilityChanges || hasHelminthChanges || hasWikiConfirmed;
+
+  if (wikiOnlyMarked.length && !wikiOnly) {
+    console.log('\n' + '─'.repeat(60));
+    console.log(`\nWiki-only entries now confirmed by WFCD (${nowInWfcd.length}):`);
+    if (nowInWfcd.length) {
+      nowInWfcd.forEach(n => console.log(`  ✓ ${n}  — --apply removes the "${WIKI_ONLY_MARK}" marker`));
+    } else {
+      console.log('  None yet.');
+    }
+    if (stillAwaiting.length) console.log(`  Still awaiting WFCD: ${stillAwaiting.join(', ')}`);
+  }
 
   console.log('\n' + '─'.repeat(60));
   console.log(`${totalNew} new warframes | ${toAdd.length + toRemove.length} vaulted changes | ${abilityGaps.length} ability gaps | ${helminthGaps.length} helminth gaps`);
@@ -719,6 +783,10 @@ async function main() {
       saveBackup();
       if (hasNewWarframes) {
         applyWarframeStubs(newStubs);
+      }
+      if (hasWikiConfirmed) {
+        clearWikiOnlyMarks(nowInWfcd);
+        console.log(`  data-items.js updated (wiki-only marker cleared: ${nowInWfcd.join(', ')})`);
       }
       if (hasVaultedChanges) {
         applyVaultedChanges(toAdd, toRemove);
@@ -742,6 +810,7 @@ async function main() {
   } else {
     const parts = [];
     if (hasNewWarframes)   parts.push(`${newStubs.length} new warframe stub(s)`);
+    if (hasWikiConfirmed)  parts.push(`${nowInWfcd.length} wiki-only marker(s) cleared`);
     if (hasVaultedChanges) parts.push(`${toAdd.length + toRemove.length} VAULTED_WF change(s)`);
     if (hasAbilityChanges) parts.push(`${autoApplicable.length} abilities`);
     if (hasHelminthChanges) parts.push(`${helminthGaps.length} Helminth subsume abilit${helminthGaps.length === 1 ? 'y' : 'ies'}`);
