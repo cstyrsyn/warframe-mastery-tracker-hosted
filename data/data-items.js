@@ -119,8 +119,8 @@ const WARFRAMES = [
   ['Excalibur Umbra','Umbra','Quest: The Sacrifice',30],
   ['Citrine Prime','Prime','Relics',30,1],
   ['Narin','Base','Zariman Missions',30],
-  ['Brysko','Base','TODO: obtain method',30], // wiki-only: awaiting WFCD
-  ['Kullervo Prime','Prime','TODO: obtain method',30,1], // wiki-only: awaiting WFCD
+  ['Brysko','Base','TODO: obtain method',30],
+  ['Kullervo Prime','Prime','TODO: obtain method',30,1],
 ];
 
 // Warframes available in The Circuit (Duviri), base variants only
@@ -422,6 +422,7 @@ const PRIMARY = [
   ["Nunchasa","Bows","Entropic Kuva",30],
   ["Steflos Prime","Shotguns","Relics",30],
   ["Rauta Prime","Shotgun","TODO: obtain method",30],
+  ["Vondar","Shotguns","TODO: obtain method",30],
 ];
 
 // ── SECONDARY WEAPONS ─────────────────────────────────────────────
@@ -828,6 +829,9 @@ const MELEE = [
   ["War Prime","Prime","Pontis Tower",30],
   ["Wrath","Heavy Scythes","Pontis Tower",30],
   ["Corufell Prime","Prime","Relics",30,1],
+  ["Dabormu","Rifles","TODO: obtain method",30],
+  ["Rain & Shine","Rifles","TODO: obtain method",30],
+  ["Vitrica Prime","Prime","TODO: obtain method",30],
 ];
 
 // ── VEHICLES ──────────────────────────────────────────────────────
